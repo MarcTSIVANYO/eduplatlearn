@@ -64,11 +64,17 @@ Le TP est structuré en plusieurs parties pédagogiques :
 ---
 ## Structure du projet
 src/main/java/com/eduplatlearn
-├── domain // Entités métier (JPA)
-├── repository // Accès aux données
-├── service // Logique applicative (introduite progressivement)
-├── web // API REST (Partie 5)
-└── config // Configuration technique
+├── domain
+│   └── Entités métier JPA
+├── repository
+│   └── Accès aux données (Spring Data JPA)
+├── service
+│   └── Logique applicative (introduite progressivement)
+├── web
+│   └── API REST (Partie 5)
+└── config
+└── Configuration technique
+
 
 
 

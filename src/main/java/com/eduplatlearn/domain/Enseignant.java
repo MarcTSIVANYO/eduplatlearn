@@ -21,9 +21,6 @@ public class Enseignant {
     @Column(length = 1000)
     private String bio;
 
-    @Column(length = 255)
-    private String expertise;
-
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -69,10 +66,6 @@ public class Enseignant {
 
     public String getBio() {
         return bio;
-    }
-
-    public String getExpertise() {
-        return expertise;
     }
 
     public LocalDateTime getCreatedAt() {

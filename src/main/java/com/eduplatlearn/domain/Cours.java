@@ -2,6 +2,8 @@ package com.eduplatlearn.domain;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "cours")
@@ -20,13 +22,10 @@ public class Cours {
     private String niveau;
 
     @Column(nullable = false)
-    private String langue;
-
-    @Column(nullable = false)
-    private String categorie;
-
-    @Column(nullable = false)
     private Boolean publie = false;
+
+    @OneToMany(mappedBy = "cours")
+    private List<Module> modules = new ArrayList<>();
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -38,12 +37,10 @@ public class Cours {
         // requis par JPA
     }
 
-    public Cours(String titre, String description, String niveau, String langue, String categorie) {
+    public Cours(String titre, String description, String niveau) {
         this.titre = titre;
         this.description = description;
         this.niveau = niveau;
-        this.langue = langue;
-        this.categorie = categorie;
     }
 
     @PrePersist
@@ -64,8 +61,6 @@ public class Cours {
     public String getTitre() { return titre; }
     public String getDescription() { return description; }
     public String getNiveau() { return niveau; }
-    public String getLangue() { return langue; }
-    public String getCategorie() { return categorie; }
     public Boolean getPublie() { return publie; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
@@ -73,5 +68,9 @@ public class Cours {
     // Optionnel à ce stade : méthode métier simple (sans persistance)
     public void publier() {
         this.publie = true;
+    }
+
+    public List<Module> getModules() {
+        return modules;
     }
 }

@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 @Table(name = "texte")
 public class Texte extends Ressource {
 
-    @Lob
+    @Lob //
     @Column(nullable = false)
     private String contenu;
 

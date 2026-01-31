@@ -22,6 +22,10 @@ public class Lecon {
     @Column(nullable = false)
     private Integer dureeMinutes;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "module_id", nullable = false)
+    private Module module;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -78,4 +82,7 @@ public class Lecon {
         return updatedAt;
     }
 
+    public Module getModule() {
+        return module;
+    }
 }

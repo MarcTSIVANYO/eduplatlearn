@@ -2,6 +2,8 @@ package com.eduplatlearn.domain;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "module")
@@ -18,6 +20,13 @@ public class Module {
 
     @Column(nullable = false)
     private Integer ordre;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "cours_id", nullable = false)
+    private Cours cours;
+
+    @OneToMany(mappedBy = "module")
+    private List<Lecon> lecons = new ArrayList<>();
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -68,5 +77,13 @@ public class Module {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public Cours getCours() {
+        return cours;
+    }
+
+    public List<Lecon> getLecons() {
+        return lecons;
     }
 }
