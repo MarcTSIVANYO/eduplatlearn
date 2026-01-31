@@ -1,0 +1,33 @@
+package com.eduplatlearn.domain;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "fichier")
+public class Fichier extends Ressource {
+
+    @Column(nullable = false)
+    private String nomFichier;
+
+    @Column(nullable = false)
+    private String cheminStockage;
+
+    protected Fichier() {
+        // requis par JPA
+    }
+
+    public Fichier(String titre, String nomFichier, String cheminStockage) {
+        super(titre);
+        this.nomFichier = nomFichier;
+        this.cheminStockage = cheminStockage;
+    }
+
+    public String getNomFichier() {
+        return nomFichier;
+    }
+
+    public String getCheminStockage() {
+        return cheminStockage;
+    }
+}
