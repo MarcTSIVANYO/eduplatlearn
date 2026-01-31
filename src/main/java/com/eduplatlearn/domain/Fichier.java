@@ -17,8 +17,8 @@ public class Fichier extends Ressource {
         // requis par JPA
     }
 
-    public Fichier(String titre, String nomFichier, String cheminStockage) {
-        super(titre);
+    public Fichier(String titre, Lecon lecon, String nomFichier, String cheminStockage) {
+        super(titre, lecon);
         this.nomFichier = nomFichier;
         this.cheminStockage = cheminStockage;
     }

@@ -26,6 +26,9 @@ public class Lecon {
     @JoinColumn(name = "module_id", nullable = false)
     private Module module;
 
+    @OneToOne(mappedBy = "lecon")
+    private Ressource ressource;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -84,5 +87,9 @@ public class Lecon {
 
     public Module getModule() {
         return module;
+    }
+
+    public Ressource getRessource() {
+        return ressource;
     }
 }

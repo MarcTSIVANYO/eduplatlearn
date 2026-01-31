@@ -16,8 +16,8 @@ public class Texte extends Ressource {
         // requis par JPA
     }
 
-    public Texte(String titre, String contenu) {
-        super(titre);
+    public Texte(String titre, Lecon lecon, String contenu) {
+        super(titre, lecon);
         this.contenu = contenu;
     }
 

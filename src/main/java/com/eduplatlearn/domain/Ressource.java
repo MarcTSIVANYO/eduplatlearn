@@ -14,6 +14,10 @@ public abstract class Ressource {
     @Column(nullable = false)
     private String titre;
 
+    @OneToOne(optional = false)
+    @JoinColumn(name = "lecon_id", nullable = false, unique = true)
+    private Lecon lecon;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -22,6 +26,11 @@ public abstract class Ressource {
 
     protected Ressource() {
         // requis par JPA
+    }
+
+    protected Ressource(String titre, Lecon lecon) {
+        this.titre = titre;
+        this.lecon = lecon;
     }
 
     protected Ressource(String titre) {
@@ -53,5 +62,9 @@ public abstract class Ressource {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public Lecon getLecon() {
+        return lecon;
     }
 }

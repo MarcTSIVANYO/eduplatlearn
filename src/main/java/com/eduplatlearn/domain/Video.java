@@ -16,8 +16,8 @@ public class Video extends Ressource {
         // requis par JPA
     }
 
-    public Video(String titre, String url, Integer dureeSecondes) {
-        super(titre);
+    public Video(String titre, Lecon lecon, String url, Integer dureeSecondes) {
+        super(titre, lecon);
         this.url = url;
         this.dureeSecondes = dureeSecondes;
     }
