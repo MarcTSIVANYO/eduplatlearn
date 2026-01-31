@@ -1,6 +1,8 @@
 package com.eduplatlearn.domain;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "enseignant")
@@ -20,6 +22,14 @@ public class Enseignant {
 
     @Column(length = 1000)
     private String bio;
+
+    @ManyToMany
+    @JoinTable(
+            name = "enseignant_cours",
+            joinColumns = @JoinColumn(name = "enseignant_id"),
+            inverseJoinColumns = @JoinColumn(name = "cours_id")
+    )
+    private List<Cours> cours = new ArrayList<>();
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -74,5 +84,9 @@ public class Enseignant {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public List<Cours> getCours() {
+        return cours;
     }
 }

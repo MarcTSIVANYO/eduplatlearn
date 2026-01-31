@@ -24,6 +24,9 @@ public class Cours {
     @Column(nullable = false)
     private Boolean publie = false;
 
+    @ManyToMany(mappedBy = "cours")
+    private List<Enseignant> enseignants = new ArrayList<>();
+
     @OneToMany(mappedBy = "cours")
     private List<Module> modules = new ArrayList<>();
 
@@ -72,5 +75,9 @@ public class Cours {
 
     public List<Module> getModules() {
         return modules;
+    }
+
+    public List<Enseignant> getEnseignants() {
+        return enseignants;
     }
 }
