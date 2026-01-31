@@ -1,0 +1,32 @@
+package com.eduplatlearn.domain;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "video")
+public class Video extends Ressource {
+    @Column(nullable = false)
+    private String url;
+
+    @Column(nullable = false)
+    private Integer dureeSecondes;
+
+    protected Video() {
+        // requis par JPA
+    }
+
+    public Video(String titre, String url, Integer dureeSecondes) {
+        super(titre);
+        this.url = url;
+        this.dureeSecondes = dureeSecondes;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public Integer getDureeSecondes() {
+        return dureeSecondes;
+    }
+}
