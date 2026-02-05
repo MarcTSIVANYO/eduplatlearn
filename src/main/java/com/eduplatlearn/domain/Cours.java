@@ -7,7 +7,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "cours")
-public class Cours {
+public class Cours  {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
