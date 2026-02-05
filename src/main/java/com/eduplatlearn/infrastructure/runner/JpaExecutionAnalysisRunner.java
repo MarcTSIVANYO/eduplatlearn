@@ -24,6 +24,12 @@ public class JpaExecutionAnalysisRunner implements CommandLineRunner {
 
         cours.forEach(c -> {
             System.out.println("Cours : " + c.getTitre());
+
+            // MANY-TO-MANY (enseignants)
+            System.out.println("Nb enseignants: " + c.getEnseignants().size());
+
+            // ONE-TO-MANY (modules)
+            System.out.println("Nb modules: " + c.getModules().size());
         });
 
         System.out.println("=== END ANALYSIS ===");

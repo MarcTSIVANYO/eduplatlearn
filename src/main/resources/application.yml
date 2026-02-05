@@ -1,4 +1,4 @@
 spring:
   profiles:
-    #active:  mysql
-    active: postgres
+    active:  mysql
+    #active: postgres

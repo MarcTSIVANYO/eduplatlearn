@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "ressource")
 @Inheritance(strategy = InheritanceType.JOINED)
-@DiscriminatorColumn(name = "type_ressource", discriminatorType = DiscriminatorType.STRING)
 public abstract class Ressource {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
