@@ -36,7 +36,7 @@ public class Cours  {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    protected Cours() {
+    public Cours() {
         // requis par JPA
     }
 
@@ -67,6 +67,31 @@ public class Cours  {
     public Boolean getPublie() { return publie; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+    public void setTitre(String titre) {
+        this.titre = titre;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setNiveau(String niveau) {
+        this.niveau = niveau;
+    }
+
+    public void setPublie(Boolean publie) {
+        this.publie = publie;
+    }
+
+    public void setEnseignants(List<Enseignant> enseignants) {
+        this.enseignants = enseignants;
+    }
+
+    public void setModules(List<Module> modules) {
+        this.modules = modules;
+    }
+
 
     // Optionnel à ce stade : méthode métier simple (sans persistance)
     public void publier() {
