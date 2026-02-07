@@ -29,8 +29,8 @@ public class JpaExecutionAnalysisRunner implements CommandLineRunner {
         // Décommenter uniquement la méthode du slide que vous exécutez en cours.
         // slide3_persistenceContext_createThenRead();
         // slide4_lazyLoading_inTx();
-        slide5_nPlusOne_demo();
-        // slide6_optimisations_joinFetch();
+        //slide5_nPlusOne_demo();
+        slide6_optimisations_joinFetch();
     }
 
     /**
@@ -104,6 +104,7 @@ public class JpaExecutionAnalysisRunner implements CommandLineRunner {
                 Module module = new Module();
                 module.setTitre("Module " + j + " du Cours " + i);
                 module.setDescription("Module démo pour N+1");
+                module.setOrdre(j);
                 // Côté propriétaire : la FK est dans Module
                 module.setCours(cours);
                 // Cohérence objet : maintient la collection côté Cours
@@ -142,24 +143,19 @@ public class JpaExecutionAnalysisRunner implements CommandLineRunner {
      *    List<Cours> findAll();
      */
     private void slide6_optimisations_joinFetch() {
-
         System.out.println("=== SLIDE 6 - OPTIMISATION (JOIN FETCH) ===");
-
         // Pré-requis : dataset identique à slide 5
         if (coursRepository.count() < 3) {
             System.out.println("Dataset insuffisant : exécuter d’abord slide5_nPlusOne_demo() une fois.");
             return;
         }
-
         // IMPORTANT : cette méthode doit exister dans ton repository (à créer)
         List<Cours> coursList = coursRepository.findAllWithModules();
-
         // Ici, l'accès à modules ne doit pas déclencher N requêtes supplémentaires
         for (Cours c : coursList) {
             System.out.println("Cours: " + c.getTitre());
             System.out.println("Nb modules (sans N+1): " + c.getModules().size());
         }
-
         System.out.println("=== END SLIDE 6 ===");
     }
 
@@ -190,6 +186,4 @@ public class JpaExecutionAnalysisRunner implements CommandLineRunner {
         }
         return cours;
     }
-
-
 }
