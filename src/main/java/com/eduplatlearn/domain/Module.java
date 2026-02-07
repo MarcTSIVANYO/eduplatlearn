@@ -34,7 +34,7 @@ public class Module {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    protected Module() {
+    public Module() {
         // requis par JPA
     }
 
@@ -85,5 +85,21 @@ public class Module {
 
     public List<Lecon> getLecons() {
         return lecons;
+    }
+
+    public void setTitre(String titre) {
+        this.titre = titre;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setOrdre(Integer ordre) {
+        this.ordre = ordre;
+    }
+
+    public void setCours(Cours cours) {
+        this.cours = cours;
     }
 }
