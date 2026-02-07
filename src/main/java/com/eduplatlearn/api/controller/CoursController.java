@@ -1,8 +1,9 @@
 package com.eduplatlearn.api.controller;
 
-import com.eduplatlearn.domain.Cours;
+import com.eduplatlearn.dto.CoursRequest;
 import com.eduplatlearn.dto.CoursView;
 import com.eduplatlearn.service.CoursService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,7 +11,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/cours")
 public class CoursController {
-
     private final CoursService coursService;
 
     public CoursController(CoursService coursService) {
@@ -18,7 +18,29 @@ public class CoursController {
     }
 
     @GetMapping
-    public List<CoursView> getAllCours() {
-        return coursService.getAllCours();
+    public List<CoursView> getAll() {
+        return coursService.getAll();
+    }
+
+    @GetMapping("/{id}")
+    public CoursView getById(@PathVariable Long id) {
+        return coursService.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public CoursView create(@RequestBody CoursRequest request) {
+        return coursService.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public CoursView update(@PathVariable Long id, @RequestBody CoursRequest request) {
+        return coursService.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        coursService.delete(id);
     }
 }

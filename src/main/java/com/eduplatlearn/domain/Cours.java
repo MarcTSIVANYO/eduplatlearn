@@ -92,7 +92,6 @@ public class Cours  {
         this.modules = modules;
     }
 
-
     // Optionnel à ce stade : méthode métier simple (sans persistance)
     public void publier() {
         this.publie = true;
