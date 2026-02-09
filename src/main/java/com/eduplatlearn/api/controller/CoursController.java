@@ -4,6 +4,7 @@ import com.eduplatlearn.dto.cours.CoursCreateRequestDTO;
 import com.eduplatlearn.dto.cours.CoursResponseDTO;
 import com.eduplatlearn.dto.cours.CoursUpdateRequestDTO;
 import com.eduplatlearn.service.CoursService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,12 +31,12 @@ public class CoursController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CoursResponseDTO create(@RequestBody CoursCreateRequestDTO request) {
+    public CoursResponseDTO create( @Valid @RequestBody CoursCreateRequestDTO request) {
         return coursService.create(request);
     }
 
     @PutMapping("/{id}")
-    public CoursResponseDTO update(@PathVariable Long id,
+    public CoursResponseDTO update(@Valid @PathVariable Long id,
                                    @RequestBody CoursUpdateRequestDTO request) {
         return coursService.update(id, request);
     }
