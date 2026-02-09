@@ -1,4 +1,13 @@
 package com.eduplatlearn.dto.cours;
 
-public class CoursResponseDTO {
-}
+import java.time.LocalDateTime;
+
+public record CoursResponseDTO(
+        Long id,
+        String titre,
+        String description,
+        String niveau,
+        Boolean publie,
+        LocalDateTime createdAt,
+        LocalDateTime updatedAt
+) {}

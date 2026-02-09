@@ -1,4 +1,4 @@
-package com.eduplatlearn.dto;
+package com.eduplatlearn.dto.cours;
 
 public record CoursCreateRequestDTO(
         String titre,

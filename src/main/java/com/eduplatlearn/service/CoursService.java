@@ -1,14 +1,13 @@
 package com.eduplatlearn.service;
 
-import com.eduplatlearn.dto.CoursRequest;
-import com.eduplatlearn.dto.CoursView;
+import com.eduplatlearn.dto.cours.*;
 
 import java.util.List;
 
 public interface CoursService {
-    List<CoursView> getAll();
-    CoursView getById(Long id);
-    CoursView create(CoursRequest request);
-    CoursView update(Long id, CoursRequest request);
+    List<CoursResponseDTO> getAll();
+    CoursResponseDTO getById(Long id);
+    CoursResponseDTO create(CoursCreateRequestDTO request);
+    CoursResponseDTO update(Long id, CoursUpdateRequestDTO request);
     void delete(Long id);
 }

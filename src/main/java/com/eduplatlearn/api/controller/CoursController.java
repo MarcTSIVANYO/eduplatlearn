@@ -1,16 +1,17 @@
 package com.eduplatlearn.api.controller;
 
-import com.eduplatlearn.dto.CoursRequest;
-import com.eduplatlearn.dto.CoursView;
+import com.eduplatlearn.dto.cours.CoursCreateRequestDTO;
+import com.eduplatlearn.dto.cours.CoursResponseDTO;
+import com.eduplatlearn.dto.cours.CoursUpdateRequestDTO;
 import com.eduplatlearn.service.CoursService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
 @RequestMapping("/api/cours")
 public class CoursController {
+
     private final CoursService coursService;
 
     public CoursController(CoursService coursService) {
@@ -18,23 +19,24 @@ public class CoursController {
     }
 
     @GetMapping
-    public List<CoursView> getAll() {
+    public List<CoursResponseDTO> getAll() {
         return coursService.getAll();
     }
 
     @GetMapping("/{id}")
-    public CoursView getById(@PathVariable Long id) {
+    public CoursResponseDTO getById(@PathVariable Long id) {
         return coursService.getById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CoursView create(@RequestBody CoursRequest request) {
+    public CoursResponseDTO create(@RequestBody CoursCreateRequestDTO request) {
         return coursService.create(request);
     }
 
     @PutMapping("/{id}")
-    public CoursView update(@PathVariable Long id, @RequestBody CoursRequest request) {
+    public CoursResponseDTO update(@PathVariable Long id,
+                                   @RequestBody CoursUpdateRequestDTO request) {
         return coursService.update(id, request);
     }
 
