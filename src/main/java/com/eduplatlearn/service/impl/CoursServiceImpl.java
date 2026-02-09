@@ -1,5 +1,6 @@
 package com.eduplatlearn.service.impl;
 
+import com.eduplatlearn.api.exception.ResourceNotFoundException;
 import com.eduplatlearn.domain.Cours;
 import com.eduplatlearn.dto.cours.CoursCreateRequestDTO;
 import com.eduplatlearn.dto.cours.CoursResponseDTO;
@@ -33,9 +34,14 @@ public class CoursServiceImpl implements CoursService {
     @Override
     @Transactional(readOnly = true)
     public CoursResponseDTO getById(Long id) {
+        try {
         Cours cours = coursRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Cours not found: " + id));
         return toResponse(cours);
+
+        } catch (Exception e) {
+            throw new ResourceNotFoundException("Cours introuvable avec l'id " + id);
+        }
     }
 
     @Override
