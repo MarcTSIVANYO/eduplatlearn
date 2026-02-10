@@ -5,10 +5,11 @@ import com.eduplatlearn.dto.cours.CoursResponseDTO;
 import com.eduplatlearn.dto.cours.CoursUpdateRequestDTO;
 import com.eduplatlearn.service.CoursService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 @RestController
 @RequestMapping("/api/cours")
 public class CoursController {
@@ -20,8 +21,8 @@ public class CoursController {
     }
 
     @GetMapping
-    public List<CoursResponseDTO> getAll() {
-        return coursService.getAll();
+    public Page<CoursResponseDTO> getAll(Pageable pageable) {
+        return coursService.getAll(pageable);
     }
 
     @GetMapping("/{id}")

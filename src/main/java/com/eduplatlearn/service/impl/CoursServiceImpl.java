@@ -7,6 +7,8 @@ import com.eduplatlearn.dto.cours.CoursResponseDTO;
 import com.eduplatlearn.dto.cours.CoursUpdateRequestDTO;
 import com.eduplatlearn.repository.CoursRepository;
 import com.eduplatlearn.service.CoursService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,11 +26,9 @@ public class CoursServiceImpl implements CoursService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<CoursResponseDTO> getAll() {
-        return coursRepository.findAll()
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<CoursResponseDTO> getAll(Pageable pageable) {
+        return coursRepository.findAll(pageable)
+                .map(this::toResponse);
     }
 
     @Override
