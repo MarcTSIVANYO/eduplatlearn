@@ -4,6 +4,9 @@ import com.eduplatlearn.dto.cours.CoursCreateRequestDTO;
 import com.eduplatlearn.dto.cours.CoursResponseDTO;
 import com.eduplatlearn.dto.cours.CoursUpdateRequestDTO;
 import com.eduplatlearn.service.CoursService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +23,14 @@ public class CoursController {
         this.coursService = coursService;
     }
 
+    @Operation(
+            summary = "Lister les cours",
+            description = "Retourne la liste paginée des cours EduPlatLearn"
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des cours"),
+            @ApiResponse(responseCode = "400", description = "Paramètres invalides")
+    })
     @GetMapping
     public Page<CoursResponseDTO> getAll(Pageable pageable) {
         return coursService.getAll(pageable);
@@ -30,6 +41,11 @@ public class CoursController {
         return coursService.getById(id);
     }
 
+    @Operation(summary = "Créer un cours")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Cours créé"),
+            @ApiResponse(responseCode = "400", description = "Données invalides")
+    })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CoursResponseDTO create( @Valid @RequestBody CoursCreateRequestDTO request) {
